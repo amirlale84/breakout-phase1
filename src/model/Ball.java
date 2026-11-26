@@ -22,7 +22,7 @@ public class Ball {
     }
 
     public void launch() {
-        
+
         double angle = Math.toRadians(30);
         this.vx = Constants.BALL_SPEED * Math.sin(angle);
         this.vy = -Constants.BALL_SPEED * Math.cos(angle);
@@ -75,5 +75,23 @@ public class Ball {
 
     public double getRadius() {
         return radius;
+    }
+
+    public void bounceOffPaddle(Paddle paddle) {
+        double ballCenterX = x + radius;
+        double paddleCenterX = paddle.getX() + (paddle.getWidth() / 2.0);
+        double halfPaddleWidth = paddle.getWidth() / 2.0;
+
+        double normalizedOffset = (ballCenterX - paddleCenterX) / halfPaddleWidth;
+
+        if (normalizedOffset < -1.0) {
+            normalizedOffset = -1.0;
+        } else if (normalizedOffset > 1.0) {
+            normalizedOffset = 1.0;
+        }
+
+        double bounceAngle = normalizedOffset * Math.toRadians(Constants.MAX_BOUNCE_ANGLE);
+        this.vx = Constants.BALL_SPEED * Math.sin(bounceAngle);
+        this.vy = -Constants.BALL_SPEED * Math.cos(bounceAngle);
     }
 }

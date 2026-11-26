@@ -17,4 +17,7 @@ public class Constants {
     public static final double BALL_RADIUS = 8;
     public static final double BALL_DIAMETER = BALL_RADIUS * 2;
     public static final double BALL_SPEED = 6.0;
+
+    public static final int INITIAL_LIVES = 3;
+    public static final double MAX_BOUNCE_ANGLE = 60.0;
 }

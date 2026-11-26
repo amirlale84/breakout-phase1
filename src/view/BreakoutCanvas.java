@@ -1,6 +1,8 @@
 package view;
 
 import acm.graphics.GCanvas;
+import acm.graphics.GLabel;
+import acm.graphics.GLine;
 import acm.graphics.GOval;
 import acm.graphics.GRect;
 import model.Ball;
@@ -13,10 +15,12 @@ public class BreakoutCanvas {
     private GCanvas canvas;
     private GRect paddleRect;
     private GOval ballOval;
+    private GLabel livesLabel;
 
-    public BreakoutCanvas(GCanvas canvas, Paddle paddle, Ball ball) {
+    public BreakoutCanvas(GCanvas canvas, Paddle paddle, Ball ball, int initialLives) {
         this.canvas = canvas;
         setupBackground();
+        setupHUD(initialLives);
         setupPaddle(paddle);
         setupBall(ball);
     }
@@ -26,6 +30,17 @@ public class BreakoutCanvas {
         background.setFilled(true);
         background.setColor(Color.BLACK);
         canvas.add(background);
+    }
+
+    private void setupHUD(int initialLives) {
+        GLine divider = new GLine(0, Constants.HUD_HEIGHT, Constants.CANVAS_WIDTH, Constants.HUD_HEIGHT);
+        divider.setColor(Color.GRAY);
+        canvas.add(divider);
+
+        livesLabel = new GLabel("Lives: " + initialLives);
+        livesLabel.setColor(Color.WHITE);
+        livesLabel.setFont("SansSerif-BOLD-16");
+        canvas.add(livesLabel, Constants.CANVAS_WIDTH - 110, 24);
     }
 
     private void setupPaddle(Paddle paddle) {
@@ -49,5 +64,9 @@ public class BreakoutCanvas {
 
     public void updateBall(Ball ball) {
         ballOval.setLocation(ball.getX(), ball.getY());
+    }
+
+    public void updateLives(int lives) {
+        livesLabel.setLabel("Lives: " + lives);
     }
 }
