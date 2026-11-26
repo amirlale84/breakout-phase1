@@ -1,0 +1,16 @@
+package util;
+
+public class Constants {
+
+    public static final int CANVAS_WIDTH = 800;
+    public static final int CANVAS_HEIGHT = 600;
+    public static final int HUD_HEIGHT = 35;
+
+    public static final int FPS = 60;
+    public static final double TICK_DELAY = 1000.0 / FPS;
+
+    public static final double PADDLE_WIDTH = 100;
+    public static final double PADDLE_HEIGHT = 15;
+    public static final double PADDLE_Y = 545;
+    public static final double PADDLE_SPEED = 8;
+}
