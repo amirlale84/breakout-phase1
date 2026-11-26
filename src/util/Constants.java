@@ -13,4 +13,8 @@ public class Constants {
     public static final double PADDLE_HEIGHT = 15;
     public static final double PADDLE_Y = 545;
     public static final double PADDLE_SPEED = 8;
+
+    public static final double BALL_RADIUS = 8;
+    public static final double BALL_DIAMETER = BALL_RADIUS * 2;
+    public static final double BALL_SPEED = 6.0;
 }
