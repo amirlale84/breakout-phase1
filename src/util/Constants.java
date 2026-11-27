@@ -20,4 +20,11 @@ public class Constants {
 
     public static final int INITIAL_LIVES = 3;
     public static final double MAX_BOUNCE_ANGLE = 60.0;
+
+    public static final int BRICK_ROWS = 5;
+    public static final int BRICKS_PER_ROW = 10;
+    public static final double BRICK_WIDTH = 72;
+    public static final double BRICK_HEIGHT = 20;
+    public static final double BRICK_GAP = 6;
+    public static final double BRICK_TOP_OFFSET = 65;
 }
