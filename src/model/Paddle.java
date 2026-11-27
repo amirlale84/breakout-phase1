@@ -12,9 +12,13 @@ public class Paddle {
     public Paddle() {
         this.width = Constants.PADDLE_WIDTH;
         this.height = Constants.PADDLE_HEIGHT;
+        this.speed = Constants.PADDLE_SPEED;
+        reset();
+    }
+
+    public void reset() {
         this.x = (Constants.CANVAS_WIDTH - this.width) / 2.0;
         this.y = Constants.PADDLE_Y;
-        this.speed = Constants.PADDLE_SPEED;
     }
 
     public void moveLeft() {

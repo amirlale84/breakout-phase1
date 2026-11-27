@@ -3,6 +3,7 @@ package controller;
 import acm.program.GraphicsProgram;
 import model.Ball;
 import model.Brick;
+import model.GameState;
 import model.Paddle;
 import util.Constants;
 import util.HighScoreStorage;
@@ -24,7 +25,7 @@ public class GameEngine extends GraphicsProgram {
     private boolean leftPressed = false;
     private boolean rightPressed = false;
     private boolean ballLaunched = false;
-    private boolean gameOver = false;
+    private GameState gameState;
 
     private int lives;
     private int score;
@@ -43,6 +44,7 @@ public class GameEngine extends GraphicsProgram {
         highScore = scoreStorage.loadHighScore();
         lives = Constants.INITIAL_LIVES;
         score = 0;
+        gameState = GameState.START;
 
         paddle = new Paddle();
         ball = new Ball(paddle);
@@ -80,6 +82,27 @@ public class GameEngine extends GraphicsProgram {
         }
     }
 
+    private void resetGame() {
+        lives = Constants.INITIAL_LIVES;
+        score = 0;
+        ballLaunched = false;
+        gameState = GameState.START;
+
+        paddle.reset();
+        ball.resetOnPaddle(paddle);
+
+        bricks.clear();
+        createBricks();
+        remainingBricks = bricks.size();
+
+        view.resetBricks(bricks);
+        view.updateScore(score);
+        view.updateLives(lives);
+        view.updatePaddle(paddle);
+        view.updateBall(ball);
+        view.showMessage("PRESS SPACE TO START");
+    }
+
     @Override
     public void run() {
         while (true) {
@@ -90,7 +113,7 @@ public class GameEngine extends GraphicsProgram {
     }
 
     private void updateGame() {
-        if (gameOver) {
+        if (gameState == GameState.GAME_OVER || gameState == GameState.VICTORY || gameState == GameState.PAUSED) {
             return;
         }
 
@@ -146,7 +169,9 @@ public class GameEngine extends GraphicsProgram {
     private void checkBrickCollisions() {
         double diameter = ball.getRadius() * 2;
 
-        for (Brick brick : bricks) {
+        for (int i = 0; i < bricks.size(); i++) {
+            Brick brick = bricks.get(i);
+
             if (brick.isDestroyed()) {
                 continue;
             }
@@ -185,9 +210,10 @@ public class GameEngine extends GraphicsProgram {
                 }
 
                 if (remainingBricks == 0) {
-                    gameOver = true;
+                    gameState = GameState.VICTORY;
                     ball.setVx(0);
                     ball.setVy(0);
+                    view.showMessage("YOU WIN! - PRESS R TO RESTART");
                 }
 
                 break;
@@ -203,10 +229,12 @@ public class GameEngine extends GraphicsProgram {
             if (lives > 0) {
                 ballLaunched = false;
                 ball.resetOnPaddle(paddle);
+                view.showMessage("LIFE LOST! PRESS SPACE");
             } else {
-                gameOver = true;
+                gameState = GameState.GAME_OVER;
                 ball.setVx(0);
                 ball.setVy(0);
+                view.showMessage("GAME OVER - PRESS R TO RESTART");
             }
         }
     }
@@ -223,9 +251,22 @@ public class GameEngine extends GraphicsProgram {
             leftPressed = true;
         } else if (code == KeyEvent.VK_RIGHT) {
             rightPressed = true;
-        } else if (code == KeyEvent.VK_SPACE && !ballLaunched && !gameOver) {
+        } else if (code == KeyEvent.VK_SPACE && !ballLaunched
+                && (gameState == GameState.START || gameState == GameState.PLAYING)) {
+            gameState = GameState.PLAYING;
             ballLaunched = true;
             ball.launch();
+            view.hideMessage();
+        } else if (code == KeyEvent.VK_P) {
+            if (gameState == GameState.PLAYING && ballLaunched) {
+                gameState = GameState.PAUSED;
+                view.showMessage("PAUSED - PRESS P TO RESUME");
+            } else if (gameState == GameState.PAUSED) {
+                gameState = GameState.PLAYING;
+                view.hideMessage();
+            }
+        } else if (code == KeyEvent.VK_R) {
+            resetGame();
         }
     }
 

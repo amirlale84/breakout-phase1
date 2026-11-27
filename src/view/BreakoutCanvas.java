@@ -11,6 +11,7 @@ import model.Paddle;
 import util.Constants;
 
 import java.awt.Color;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +23,7 @@ public class BreakoutCanvas {
     private GLabel scoreLabel;
     private GLabel highScoreLabel;
     private GLabel livesLabel;
+    private GLabel statusLabel;
     private Map<Brick, GRect> brickRects;
 
     public BreakoutCanvas(GCanvas canvas, Paddle paddle, Ball ball, List<Brick> bricks, int initialLives, int highScore) {
@@ -33,6 +35,7 @@ public class BreakoutCanvas {
         setupBricks(bricks);
         setupPaddle(paddle);
         setupBall(ball);
+        setupStatusLabel();
     }
 
     private void setupBackground() {
@@ -89,11 +92,40 @@ public class BreakoutCanvas {
         canvas.add(ballOval);
     }
 
+    private void setupStatusLabel() {
+        statusLabel = new GLabel("");
+        statusLabel.setColor(Color.WHITE);
+        statusLabel.setFont("SansSerif-BOLD-24");
+        canvas.add(statusLabel);
+        showMessage("PRESS SPACE TO START");
+    }
+
+    public void showMessage(String text) {
+        statusLabel.setLabel(text);
+        double x = (Constants.CANVAS_WIDTH - statusLabel.getWidth()) / 2.0;
+        double y = Constants.CANVAS_HEIGHT / 2.0 + 30;
+        statusLabel.setLocation(x, y);
+        statusLabel.setVisible(true);
+    }
+
+    public void hideMessage() {
+        statusLabel.setVisible(false);
+    }
+
     public void removeBrick(Brick brick) {
         GRect rect = brickRects.remove(brick);
         if (rect != null) {
             canvas.remove(rect);
         }
+    }
+
+    public void resetBricks(List<Brick> bricks) {
+        List<GRect> oldRects = new ArrayList<>(brickRects.values());
+        for (int i = 0; i < oldRects.size(); i++) {
+            canvas.remove(oldRects.get(i));
+        }
+        brickRects.clear();
+        setupBricks(bricks);
     }
 
     public void updatePaddle(Paddle paddle) {
