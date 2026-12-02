@@ -53,17 +53,17 @@ public class BreakoutCanvas {
         scoreLabel = new GLabel("Score: 0");
         scoreLabel.setColor(Color.WHITE);
         scoreLabel.setFont("SansSerif-BOLD-16");
-        canvas.add(scoreLabel, 20, 24);
+        canvas.add(scoreLabel, Constants.SCORE_LABEL_X, Constants.HUD_TEXT_Y);
 
         highScoreLabel = new GLabel("High Score: " + highScore);
         highScoreLabel.setColor(Color.YELLOW);
         highScoreLabel.setFont("SansSerif-BOLD-16");
-        canvas.add(highScoreLabel, 330, 24);
+        canvas.add(highScoreLabel, Constants.HIGH_SCORE_LABEL_X, Constants.HUD_TEXT_Y);
 
         livesLabel = new GLabel("Lives: " + initialLives);
         livesLabel.setColor(Color.WHITE);
         livesLabel.setFont("SansSerif-BOLD-16");
-        canvas.add(livesLabel, Constants.CANVAS_WIDTH - 110, 24);
+        canvas.add(livesLabel, Constants.CANVAS_WIDTH - Constants.LIVES_LABEL_RIGHT_MARGIN, Constants.HUD_TEXT_Y);
     }
 
     private void setupBricks(List<Brick> bricks) {
@@ -85,8 +85,7 @@ public class BreakoutCanvas {
     }
 
     private void setupBall(Ball ball) {
-        double diameter = ball.getRadius() * 2;
-        ballOval = new GOval(ball.getX(), ball.getY(), diameter, diameter);
+        ballOval = new GOval(ball.getX(), ball.getY(), Constants.BALL_DIAMETER, Constants.BALL_DIAMETER);
         ballOval.setFilled(true);
         ballOval.setColor(Color.WHITE);
         canvas.add(ballOval);
@@ -103,7 +102,7 @@ public class BreakoutCanvas {
     public void showMessage(String text) {
         statusLabel.setLabel(text);
         double x = (Constants.CANVAS_WIDTH - statusLabel.getWidth()) / 2.0;
-        double y = Constants.CANVAS_HEIGHT / 2.0 + 30;
+        double y = Constants.CANVAS_HEIGHT / 2.0 + Constants.STATUS_MESSAGE_Y_OFFSET;
         statusLabel.setLocation(x, y);
         statusLabel.setVisible(true);
     }

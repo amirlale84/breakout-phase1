@@ -21,28 +21,38 @@ public class Brick {
         this.destroyed = false;
     }
 
-    public void destroy() {
+    public int hit() {
+        if (destroyed) {
+            return 0;
+        }
         this.destroyed = true;
+        return points;
     }
 
     public double getX() {
         return x;
     }
+
     public double getY() {
         return y;
     }
+
     public double getWidth() {
         return width;
     }
+
     public double getHeight() {
         return height;
     }
+
     public Color getColor() {
         return color;
     }
+
     public int getPoints() {
         return points;
     }
+
     public boolean isDestroyed() {
         return destroyed;
     }

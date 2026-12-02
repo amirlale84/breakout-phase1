@@ -16,14 +16,13 @@ public class Ball {
 
     public void resetOnPaddle(Paddle paddle) {
         this.x = paddle.getX() + (paddle.getWidth() / 2.0) - radius;
-        this.y = paddle.getY() - (2 * radius);
+        this.y = paddle.getY() - Constants.BALL_DIAMETER;
         this.vx = 0;
         this.vy = 0;
     }
 
     public void launch() {
-
-        double angle = Math.toRadians(30);
+        double angle = Math.toRadians(Constants.LAUNCH_ANGLE);
         this.vx = Constants.BALL_SPEED * Math.sin(angle);
         this.vy = -Constants.BALL_SPEED * Math.cos(angle);
     }
@@ -78,20 +77,17 @@ public class Ball {
     }
 
     public void bounceOffPaddle(Paddle paddle) {
-        double ballCenterX = x + radius;
-        double paddleCenterX = paddle.getX() + (paddle.getWidth() / 2.0);
-        double halfPaddleWidth = paddle.getWidth() / 2.0;
+        double paddleCenter = paddle.getX() + paddle.getWidth() / 2.0;
+        double ballCenter = x + radius;
+        double deltaX = ballCenter - paddleCenter;
+        double halfWidth = paddle.getWidth() / 2.0;
+        double offset = deltaX / halfWidth;
+        offset = Math.max(-1.0, Math.min(1.0, offset));
 
-        double normalizedOffset = (ballCenterX - paddleCenterX) / halfPaddleWidth;
+        double angle = offset * Math.toRadians(Constants.MAX_BOUNCE_ANGLE);
+        double speed = Math.hypot(vx, vy);
 
-        if (normalizedOffset < -1.0) {
-            normalizedOffset = -1.0;
-        } else if (normalizedOffset > 1.0) {
-            normalizedOffset = 1.0;
-        }
-
-        double bounceAngle = normalizedOffset * Math.toRadians(Constants.MAX_BOUNCE_ANGLE);
-        this.vx = Constants.BALL_SPEED * Math.sin(bounceAngle);
-        this.vy = -Constants.BALL_SPEED * Math.cos(bounceAngle);
+        this.vx = speed * Math.sin(angle);
+        this.vy = -Math.abs(speed * Math.cos(angle));
     }
 }

@@ -1,8 +1,8 @@
 package model;
 
 public enum GameState {
-    START,
-    PLAYING,
+    READY,
+    RUNNING,
     PAUSED,
     VICTORY,
     GAME_OVER
